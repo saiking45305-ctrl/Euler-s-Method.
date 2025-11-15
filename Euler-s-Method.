@@ -1,0 +1,39 @@
+                                                                        //Euler’s Method Code
+
+#include <stdio.h>
+		#include<math.h>
+
+// Define the function f(x,y) = dy/dx
+float f(float x, float y) {
+    return (x + y);   // Example function: change as needed
+}
+
+int main() {
+    float x, y, x_target, h, y_new;
+
+    printf("Enter initial value of x: ");
+    scanf("%f", &x);
+
+    printf("Enter initial value of y: ");
+    scanf("%f", &y);
+
+    printf("Enter step size (h): ");
+    scanf("%f", &h);
+
+    printf("Enter the value of x at which y is required: ");
+    scanf("%f", &x_target);
+
+    printf("\nInitial values: x = %.2f, y = %.2f\n", x, y);
+
+    while (x < x_target) {
+        y_new = y + h * f(x, y);  // Euler formula
+        y = y_new;
+        x = x + h;
+
+        printf("At x = %.2f, y = %.4f\n", x, y);
+    }
+
+    printf("\nThe approximate value of y at x = %.2f is %.4f\n", x_target, y);
+
+    return 0;
+}
